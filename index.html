@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MangaWorld</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#101014;color:white;font-family:Arial,sans-serif}
+header{background:#19191f;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5}
+.logo{font-size:25px;font-weight:bold;color:#a855f7}
+.logo span{color:white}
+nav a{color:white;text-decoration:none;margin-left:12px;font-size:13px}
+.hero{padding:65px 7%;background:linear-gradient(120deg,#321052,#111827)}
+.hero h1{font-size:38px;margin-bottom:15px}
+.hero p{color:#ddd;line-height:1.7;margin-bottom:20px}
+.btn{background:#9333ea;color:white;padding:12px 20px;border:0;border-radius:7px;text-decoration:none;display:inline-block}
+.container{padding:30px 5%}
+.section-title{font-size:23px;margin-bottom:20px}
+.search{width:100%;padding:14px;background:#22222a;border:1px solid #444;color:white;border-radius:8px;margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.card{background:#1c1c24;border-radius:10px;overflow:hidden}
+.card img{width:100%;height:210px;object-fit:cover}
+.card-content{padding:12px}
+.card h3{font-size:15px;margin-bottom:8px}
+.card p{font-size:12px;color:#aaa}
+.tag{color:#c084fc;font-size:12px;margin-top:8px}
+footer{text-align:center;padding:30px;background:#19191f;color:#aaa}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">Manga<span>World</span></div>
+<nav>
+<a href="#home">Home</a>
+<a href="#manga">Explore</a>
+<a href="#about">About</a>
+</nav>
+</header>
+
+<section class="hero" id="home">
+<h1>Welcome to MangaWorld</h1>
+<p>Your world of Manga, Manhwa and amazing stories.<br>Discover your next favourite adventure!</p>
+<a href="#manga" class="btn">Explore Library</a>
+</section>
+
+<main class="container" id="manga">
+<h2 class="section-title">Discover Manga</h2>
+
+<input class="search" id="search" type="search"
+placeholder="Search Manga or Manhwa..."
+oninput="searchManga()">
+
+<div class="grid" id="mangaGrid">
+
+<div class="card" data-name="solo leveling">
+<img src="https://placehold.co/400x550/24113c/ffffff?text=Solo+Leveling">
+<div class="card-content">
+<h3>Solo Leveling</h3>
+<p>Action • Fantasy</p>
+<div class="tag">Manhwa</div>
+</div></div>
+
+<div class="card" data-name="one piece">
+<img src="https://placehold.co/400x550/183047/ffffff?text=One+Piece">
+<div class="card-content">
+<h3>One Piece</h3>
+<p>Adventure • Fantasy</p>
+<div class="tag">Manga</div>
+</div></div>
+
+<div class="card" data-name="naruto">
+<img src="https://placehold.co/400x550/45301b/ffffff?text=Naruto">
+<div class="card-content">
+<h3>Naruto</h3>
+<p>Action • Adventure</p>
+<div class="tag">Manga</div>
+</div></div>
+
+<div class="card" data-name="lookism">
+<img src="https://placehold.co/400x550/30203c/ffffff?text=Lookism">
+<div class="card-content">
+<h3>Lookism</h3>
+<p>Drama • Action</p>
+<div class="tag">Manhwa</div>
+</div></div>
+
+<div class="card" data-name="demon slayer">
+<img src="https://placehold.co/400x550/164037/ffffff?text=Demon+Slayer">
+<div class="card-content">
+<h3>Demon Slayer</h3>
+<p>Action • Fantasy</p>
+<div class="tag">Manga</div>
+</div></div>
+
+<div class="card" data-name="tower of god">
+<img src="https://placehold.co/400x550/303050/ffffff?text=Tower+of+God">
+<div class="card-content">
+<h3>Tower of God</h3>
+<p>Fantasy • Adventure</p>
+<div class="tag">Manhwa</div>
+</div></div>
+
+<div class="card" data-name="blue lock">
+<img src="https://placehold.co/400x550/17334c/ffffff?text=Blue+Lock">
+<div class="card-content">
+<h3>Blue Lock</h3>
+<p>Sports • Drama</p>
+<div class="tag">Manga</div>
+</div></div>
+
+<div class="card" data-name="beginning after the end">
+<img src="https://placehold.co/400x550/3b2630/ffffff?text=Beginning+After+End">
+<div class="card-content">
+<h3>The Beginning After the End</h3>
+<p>Fantasy • Action</p>
+<div class="tag">Manhwa</div>
+</div></div>
+
+</div>
+
+<p id="noResults" style="display:none;color:#aaa;margin-top:20px">No manga found.</p>
+</main>
+
+<section class="container" id="about">
+<h2 class="section-title">About MangaWorld</h2>
+<p style="color:#aaa;line-height:1.8">
+MangaWorld is a platform for manga and manhwa readers.
+Discover stories, explore genres and enjoy your reading journey.
+</p>
+</section>
+
+<footer>
+<h3 style="color:#a855f7">MangaWorld</h3>
+<p>Your Story. Your World.</p>
+<p>© 2026 MangaWorld</p>
+</footer>
+
+<script>
+function searchManga(){
+let value=document.getElementById("search").value.toLowerCase();
+let cards=document.querySelectorAll(".card");
+let count=0;
+cards.forEach(card=>{
+let match=card.dataset.name.includes(value);
+card.style.display=match?"block":"none";
+if(match)count++;
+});
+document.getElementById("noResults").style.display=count?"none":"block";
+}
+</script>
+
+</body>
+</html>
